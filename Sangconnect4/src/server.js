@@ -1,7 +1,7 @@
 import express from "express";
 
 import donneurRoutes from "./routes/donneur.routes.js";
-
+import authRoutes from "./routes/auth.routes.js";
 const app = express();
 
 const PORT = 3000;
@@ -19,3 +19,9 @@ app.use("/api/donneurs", donneurRoutes);
 app.listen(PORT, () => {
     console.log(`Serveur démarré sur http://localhost:${PORT}`);
 });
+
+
+app.use(
+    "/api/auth",
+    authRoutes
+);
