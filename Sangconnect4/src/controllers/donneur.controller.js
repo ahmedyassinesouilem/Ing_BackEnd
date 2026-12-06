@@ -6,7 +6,7 @@ export async function getAll(req, res, next) {
     try {
 
         const donneurs =
-            await donneurService.getAll();
+            await donneurService.getAll(req.query);
 
         res.json(donneurs);
 

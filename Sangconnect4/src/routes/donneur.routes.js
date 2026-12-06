@@ -7,7 +7,7 @@ import {
     donneurQuerySchema
 } from "../validators/donneur.validator.js";
 import {
-    getDonneurs, getDonneurById, createDonneur, updateDonneur, deleteDonneur
+    getAll as getDonneurs, getById as getDonneurById, create as createDonneur, update as updateDonneur, remove as deleteDonneur
 } from "../controllers/donneur.controller.js";
 
 const router = Router();
@@ -61,6 +61,12 @@ router.get("/", validate(donneurQuerySchema, "query"), getDonneurs);
  *               $ref: '#/components/schemas/Donneur'
  *       400:
  *         $ref: '#/components/responses/ValidationError'
+ *       404:
+ *         description: Donneur introuvable.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         $ref: '#/components/responses/ServerError'
  */
@@ -115,6 +121,12 @@ router.post("/", validate(donneurSchema, "body"), createDonneur);
  *               $ref: '#/components/schemas/Donneur'
  *       400:
  *         $ref: '#/components/responses/ValidationError'
+ *       404:
+ *         description: Donneur introuvable.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         $ref: '#/components/responses/ServerError'
  */
@@ -143,6 +155,12 @@ router.put("/:id", validate(idSchema, "params"), validate(donneurSchema, "body")
  *               $ref: '#/components/schemas/Donneur'
  *       400:
  *         $ref: '#/components/responses/ValidationError'
+ *       404:
+ *         description: Donneur introuvable.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         $ref: '#/components/responses/ServerError'
  */
@@ -160,6 +178,12 @@ router.patch("/:id", validate(idSchema, "params"), validate(updateDonneurSchema,
  *         description: Donneur supprimé (aucun contenu).
  *       400:
  *         $ref: '#/components/responses/ValidationError'
+ *       404:
+ *         description: Donneur introuvable.
+ *         content:
+ *           application/json:
+ *             schema:
+ *               $ref: '#/components/schemas/ErrorResponse'
  *       500:
  *         $ref: '#/components/responses/ServerError'
  */

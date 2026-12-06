@@ -1,6 +1,5 @@
 import * as userRepository
     from "../repositories/user.repository.js";
-import { authenticate } from "../middlewares/auth.js";
 import {
     hashPassword,
     verifyPassword

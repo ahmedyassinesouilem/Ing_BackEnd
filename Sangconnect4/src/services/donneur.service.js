@@ -1,45 +1,34 @@
-const donneurs = [
-    {
-        id: 1,
-        nom: "Ben Ali",
-        prenom: "Ahmed",
-        groupeSanguin: "A+"
-    },
-    {
-        id: 2,
-        nom: "Trabelsi",
-        prenom: "Sami",
-        groupeSanguin: "O+"
-    },
-    {
-        id: 3,
-        nom: "Trabelsi",
-        prenom: "Sami",
-        groupeSanguin: "O+"
-    }
-];
+import * as donneurRepository from "../repositories/donneur.repository.js";
+import { HttpError } from "../errors/HttpError.js";
 
-// Récupérer tous les donneurs
-export function getAll() {
+export async function getAll(filters = {}) {
+    const donneurs = await donneurRepository.findAll();
+
+    if (filters.groupeSanguin) {
+        return donneurs.filter(d => d.groupeSanguin === filters.groupeSanguin);
+    }
     return donneurs;
 }
 
-// Récupérer un donneur par son ID
-export function getById(id) {
-    return donneurs.find(
-        donneur => donneur.id === Number(id)
-    );
+export async function getById(id) {
+    const donneur = await donneurRepository.findById(id);
+
+    if (!donneur) {
+        throw new HttpError(404, "Donneur introuvable");
+    }
+    return donneur;
 }
 
+export function create(data) {
+    return donneurRepository.create(data);
+}
 
-export function DeleteById(id) {
-    const index = donneurs.findIndex(
-        donneur => donneur.id === Number(id)
-    );
+export async function update(id, data) {
+    await getById(id);
+    return donneurRepository.update(id, data);
+}
 
-    if (index === -1) {
-        return null;
-    }
-
-    return donneurs.splice(index, 1)[0];
+export async function remove(id) {
+    await getById(id);
+    await donneurRepository.remove(id);
 }
